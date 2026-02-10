@@ -1,0 +1,60 @@
+{
+  "parques": [
+    {
+      "nombre": "Plaza Principal",
+      "tipo": "Plaza",
+      "lat": 21.1561,
+      "lon": -100.9314,
+      "descripcion": "Plaza central de Dolores Hidalgo",
+      "direccion": "Dolores Hidalgo, Calle Plaza Principal, Centro, 37800 Dolores Hidalgo, GUA, México"
+    },
+    {
+      "nombre": "Parque Hidalgo",
+      "tipo": "Parque",
+      "lat": 21.158,
+      "lon": -100.93,
+      "descripcion": "Parque familiar con áreas verdes",
+      "direccion": "Calle Hidalgo"
+    },
+    {
+      "nombre": "Jardín de Niños",
+      "tipo": "Área de juegos",
+      "lat": 21.155,
+      "lon": -100.933,
+      "descripcion": "Zona recreativa infantil",
+      "direccion": "Colonia Centro"
+    },
+    {
+      "nombre": "Megaparque Bicentenario",
+      "tipo": "Parque",
+      "lat": 21.147895571992038,
+      "lon": -100.94369570039723,
+      "descripcion": "Zona recreativa, parque municipal",
+      "direccion": "Niños Heroes, Loma Del Parque, 37806 Dolores Hidalgo, GUA, México"
+    },
+    {
+      "nombre": "Parque La Morera",
+      "tipo": "Parque",
+      "lat": 21.152903,
+      "lon": -100.941224,
+      "descripcion": "Zona recreativa infantil y deportiva",
+      "direccion": "Avenida Sur, Montecarlo, 37806 Dolores Hidalgo, GUA, México"
+    },
+    {
+      "nombre": "Parque Alameda",
+      "tipo": "Parque",
+      "lat": 21.15478,
+      "lon": -100.92801,
+      "descripcion": "Zona recreativa con instalaciones deportivas",
+      "direccion": "Alameda, 37804 Dolores Hidalgo, GUA, México"
+    },
+    {
+      "nombre": "Unidad Deportiva",
+      "tipo": "Unidad Deportiva",
+      "lat": 21.167941332637838,
+      "lon": -100.93476672995286,
+      "descripcion": "Zona recreativa con instalaciones deportivas",
+      "direccion": "15 de Septiembre, Unidad Deportiva, 37807 Dolores Hidalgo, GUA, México"
+    }
+  ]
+}

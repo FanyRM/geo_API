@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Parques de Dolores Hidalgo</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Sección Hero / Bienvenida -->
+    <section class="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1 class="hero-title">Descubre Dolores Hidalgo</h1>
+        <p class="hero-subtitle">
+          Explora los mejores parques y centros recreativos de la Cuna de la
+          Independencia
+        </p>
+        <a href="#mapa-section" class="btn-explorar">Explorar Parques</a>
+      </div>
+      <div class="scroll-indicator">
+        <span>Desliza hacia abajo</span>
+        <div class="arrow-down"></div>
+      </div>
+    </section>
+
+    <!-- Sección Información de Dolores Hidalgo -->
+    <section class="info-section">
+      <div class="container">
+        <h2 class="section-title">Conoce Dolores Hidalgo</h2>
+
+        <div class="info-grid">
+          <div class="info-card">
+            <div class="info-icon">🏛️</div>
+            <h3>Cuna de la Independencia</h3>
+            <p>
+              Dolores Hidalgo es conocida como la Cuna de la Independencia
+              Nacional, donde el cura Miguel Hidalgo dio el Grito de
+              Independencia el 16 de septiembre de 1810.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon">🎨</div>
+            <h3>Arte y Tradición</h3>
+            <p>
+              Famosa por su producción de cerámica tipo Talavera y sus nieves de
+              sabores exóticos. La ciudad conserva un rico patrimonio
+              arquitectónico colonial.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon">🌳</div>
+            <h3>Espacios Recreativos</h3>
+            <p>
+              La ciudad cuenta con hermosos parques y plazas que invitan al
+              esparcimiento familiar, rodeados de historia y naturaleza.
+            </p>
+          </div>
+        </div>
+
+        <div class="historia-section">
+          <div class="historia-imagen">
+            <img
+              src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131?w=800&q=80"
+              alt="Dolores Hidalgo"
+            />
+            <div class="imagen-overlay"></div>
+          </div>
+          <div class="historia-texto">
+            <h3>Un Pueblo con Historia</h3>
+            <p>
+              Dolores Hidalgo Cuna de la Independencia Nacional es una ciudad
+              del estado de Guanajuato, México, cabecera del municipio homónimo.
+              Es conocida mundialmente por ser el lugar donde inició el
+              movimiento de Independencia de México.
+            </p>
+            <p>
+              Hoy en día, Dolores Hidalgo es un destino turístico que combina
+              historia, cultura, gastronomía y tradición. Sus calles empedradas,
+              edificios coloniales y cálida hospitalidad te transportan a otra
+              época.
+            </p>
+            <div class="datos-rapidos">
+              <div class="dato">
+                <span class="dato-numero">~165,000</span>
+                <span class="dato-label">Habitantes</span>
+              </div>
+              <div class="dato">
+                <span class="dato-numero">1,656m</span>
+                <span class="dato-label">Altitud</span>
+              </div>
+              <div class="dato">
+                <span class="dato-numero">1790</span>
+                <span class="dato-label">Fundación</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección del Mapa -->
+    <section id="mapa-section" class="mapa-section">
+      <div class="container">
+        <h2 class="section-title">Mapa de Parques y Centros Recreativos</h2>
+        <p class="section-description">
+          Localiza los mejores espacios para disfrutar al aire libre en Dolores
+          Hidalgo
+        </p>
+
+        <div class="controles">
+          <button id="btn-ubicacion" class="btn-ubicacion">
+            <span class="btn-icon">📍</span>
+            <span>Ver mi ubicación actual</span>
+          </button>
+          <span id="estado-ubicacion"></span>
+        </div>
+
+        <div class="mapa-container">
+          <div class="mapa-wrapper">
+            <div id="mapa"></div>
+          </div>
+
+          <div class="lista-parques">
+            <h3>Lugares Encontrados</h3>
+            <div id="parques-list">
+              <div class="loading">Cargando parques...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <p>🌳 Dolores Hidalgo - Cuna de la Independencia</p>
+        <p class="footer-sub">
+          Explora, descubre y disfruta nuestros espacios recreativos
+        </p>
+      </div>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+      // Smooth scroll
+      document.querySelector(".btn-explorar").addEventListener("click", (e) => {
+        e.preventDefault();
+        document
+          .querySelector("#mapa-section")
+          .scrollIntoView({ behavior: "smooth" });
+      });
+
+      // Inicializar el mapa centrado en Dolores Hidalgo
+      const mapa = L.map("mapa").setView([21.1561, -100.9314], 13);
+
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "© OpenStreetMap contributors",
+      }).addTo(mapa);
+
+      // Variables para marcadores
+      let marcadorUbicacion = null;
+      let circuloPrecision = null;
+      let marcadoresParques = [];
+
+      // Función para obtener ubicación actual
+      document.getElementById("btn-ubicacion").addEventListener("click", () => {
+        const estadoDiv = document.getElementById("estado-ubicacion");
+
+        if (!navigator.geolocation) {
+          estadoDiv.textContent = "❌ Tu navegador no soporta geolocalización";
+          estadoDiv.className = "estado-error";
+          return;
+        }
+
+        estadoDiv.textContent = "🔄 Obteniendo ubicación...";
+        estadoDiv.className = "estado-cargando";
+
+        navigator.geolocation.getCurrentPosition(
+          (position) => {
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
+            const precision = position.coords.accuracy;
+
+            // Eliminar marcador y círculo anterior si existen
+            if (marcadorUbicacion) {
+              mapa.removeLayer(marcadorUbicacion);
+            }
+            if (circuloPrecision) {
+              mapa.removeLayer(circuloPrecision);
+            }
+
+            // Crear icono personalizado para la ubicación actual
+            const iconoUbicacion = L.divIcon({
+              className: "marcador-ubicacion",
+              html: '<div class="pulso"></div>',
+              iconSize: [20, 20],
+            });
+
+            // Agregar marcador de ubicación actual
+            marcadorUbicacion = L.marker([lat, lon], {
+              icon: iconoUbicacion,
+            }).addTo(mapa);
+            marcadorUbicacion
+              .bindPopup(
+                `
+                        <div class="popup-custom">
+                            <strong>📍 Tu ubicación actual</strong><br>
+                            <span class="popup-detail">Precisión: ${precision.toFixed(0)} metros</span>
+                        </div>
+                    `,
+              )
+              .openPopup();
+
+            // Agregar círculo de precisión
+            circuloPrecision = L.circle([lat, lon], {
+              radius: precision,
+              color: "#14b8a6",
+              fillColor: "#5eead4",
+              fillOpacity: 0.2,
+              weight: 2,
+            }).addTo(mapa);
+
+            // Centrar mapa en la ubicación
+            mapa.setView([lat, lon], 15);
+
+            estadoDiv.textContent = "✅ Ubicación obtenida";
+            estadoDiv.className = "estado-exito";
+
+            setTimeout(() => {
+              estadoDiv.textContent = "";
+            }, 3000);
+          },
+          (error) => {
+            let mensaje = "";
+            switch (error.code) {
+              case error.PERMISSION_DENIED:
+                mensaje = "❌ Permiso de ubicación denegado";
+                break;
+              case error.POSITION_UNAVAILABLE:
+                mensaje = "❌ Ubicación no disponible";
+                break;
+              case error.TIMEOUT:
+                mensaje = "❌ Tiempo de espera agotado";
+                break;
+              default:
+                mensaje = "❌ Error al obtener ubicación";
+            }
+            estadoDiv.textContent = mensaje;
+            estadoDiv.className = "estado-error";
+          },
+          {
+            enableHighAccuracy: true,
+            timeout: 10000,
+            maximumAge: 0,
+          },
+        );
+      });
+
+      // Icono personalizado para parques
+      const iconoParque = L.icon({
+        iconUrl:
+          "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDMwIDQwIj48cGF0aCBmaWxsPSIjMTRiOGE2IiBkPSJNMTUgMEMxMC4wMjkgMCA2IDQuMDI5IDYgOWMwIDYuNzUgOSAxNiA5IDE2czkgLTkuMjUgOS0xNmMwLTQuOTcxLTQuMDI5LTktOS05eiIvPjxjaXJjbGUgY3g9IjE1IiBjeT0iOSIgcj0iNCIgZmlsbD0id2hpdGUiLz48L3N2Zz4=",
+        iconSize: [30, 40],
+        iconAnchor: [15, 40],
+        popupAnchor: [0, -40],
+      });
+
+      // Cargar parques
+      fetch("/api/parques")
+        .then((response) => response.json())
+        .then((parques) => {
+          const listaDiv = document.getElementById("parques-list");
+          listaDiv.innerHTML = ""; // Limpiar el loading
+
+          if (parques.length === 0) {
+            listaDiv.innerHTML =
+              '<div class="no-parques"><p>🔍 No se encontraron parques cercanos.</p><p class="no-parques-sub">Intenta ampliar el área de búsqueda</p></div>';
+            return;
+          }
+
+          parques.forEach((parque, index) => {
+            // Agregar marcador al mapa con icono personalizado
+            const marker = L.marker([parque.lat, parque.lon], {
+              icon: iconoParque,
+            }).addTo(mapa);
+            marcadoresParques.push(marker);
+
+            // Traducir tipos
+            let tipoTraducido = parque.tipo;
+            const traducciones = {
+              park: "Parque",
+              playground: "Área de juegos",
+              sports_centre: "Centro deportivo",
+            };
+            if (traducciones[parque.tipo]) {
+              tipoTraducido = traducciones[parque.tipo];
+            }
+
+            marker.bindPopup(`
+                        <div class="popup-custom">
+                            <strong>${parque.nombre}</strong><br>
+                            <span class="popup-detail">📍 ${tipoTraducido}</span><br>
+                            ${parque.direccion ? '<span class="popup-detail">🗺️ ' + parque.direccion + "</span>" : ""}
+                        </div>
+                    `);
+
+            // Agregar a la lista
+            const parqueDiv = document.createElement("div");
+            parqueDiv.className = "parque-item";
+            parqueDiv.innerHTML = `
+                        <div class="parque-numero">${index + 1}</div>
+                        <div class="parque-info">
+                            <h4>${parque.nombre}</h4>
+                            <p class="parque-tipo">📍 ${tipoTraducido}</p>
+                            ${parque.direccion ? '<p class="parque-direccion">🗺️ ' + parque.direccion + "</p>" : ""}
+                        </div>
+                    `;
+            parqueDiv.addEventListener("click", () => {
+              mapa.setView([parque.lat, parque.lon], 17);
+              marker.openPopup();
+              parqueDiv.classList.add("parque-activo");
+              setTimeout(
+                () => parqueDiv.classList.remove("parque-activo"),
+                2000,
+              );
+            });
+            listaDiv.appendChild(parqueDiv);
+          });
+
+          // Ajustar el mapa para mostrar todos los marcadores
+          if (marcadoresParques.length > 0) {
+            const grupo = L.featureGroup(marcadoresParques);
+            mapa.fitBounds(grupo.getBounds().pad(0.1));
+          }
+        })
+        .catch((error) => {
+          console.error("Error:", error);
+          document.getElementById("parques-list").innerHTML =
+            '<div class="error-parques">⚠️ Error al cargar los parques</div>';
+        });
+    </script>
+  </body>
+</html>
